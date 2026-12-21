@@ -142,12 +142,19 @@ footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
 @keyframes rise{from{opacity:0;translate:0 24px}}}
 @supports (animation-timeline:scroll()){.photo img{animation:focus 1.4s cubic-bezier(.2,.7,.2,1) both,drift 1ms linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 600px}@keyframes drift{to{translate:0 -4%;scale:1.06}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+/* open-source contributions */
+.oss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.oss-grid .project-content{padding:22px}
+.oss-grid .project-content h3{font-size:22px}
+.oss-grid .project-actions{padding-top:9px}
+@media(max-width:900px){.oss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.oss-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Primary">
 <b>John Darby</b>
-<a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a>
+<a href="#home">Home</a><a href="#projects">Projects</a><a href="#open-source">Open Source</a><a href="#skills">Skills</a><a href="#about">About</a>
 <a class="btn" href="#contact">Contact</a></nav></div></header>
 
 <main id="home">
@@ -196,6 +203,40 @@ footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
 <div class="project-content"><div class="project-category">Creative AI</div><h3>Kids Rhyme Studio</h3><p>Original multilingual rhymes and downloadable sung audio from a child’s selected words.</p><div class="project-proof"><strong>4 languages supported</strong></div><div class="tags"><i>Gradio</i><i>LLMs</i><i>ACE-Step</i></div><div class="project-actions"><a class="project-demo" href="https://kids-rhyme-studio.onrender.com/" target="_blank" rel="noopener" aria-label="Open Kids Rhyme Studio demo">Live demo <span aria-hidden="true">↗</span></a><a class="project-source" href="https://github.com/GhostCompileLabs/kids-rhyme-studio" target="_blank" rel="noopener" aria-label="View Kids Rhyme Studio source">Source <span aria-hidden="true">↗</span></a><button class="case-link" data-case="kids" type="button">Case study <span aria-hidden="true">→</span></button></div></div></article></div></div>
 </div></section>
 
+<section id="open-source"><div class="wrap">
+<div class="project-section-heading"><div><h2>Open-source contributions.</h2><p class="sub">Contributing to production-grade open-source projects through targeted engineering fixes, new features, regression tests and technical proposals.</p></div><a class="project-all" href="https://github.com/GhostCompileLabs" target="_blank" rel="noopener">View GitHub profile ↗</a></div>
+<div class="oss-grid">
+<article class="project-card"><div class="project-content">
+<span class="project-category">Draft PR #1049</span><h3>Netflix DGS Codegen</h3><p>Implemented ServiceLoader-based scalar mapping discovery to simplify custom GraphQL scalar configuration, with new automated tests.</p>
+<div class="tags"><i>Java</i><i>GraphQL</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/dgs-codegen/pull/1049" target="_blank" rel="noopener">View pull request ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Draft PR #257</span><h3>Netflix Concurrency Limits</h3><p>Implemented an opt-in dry-run limiter to measure would-be rejections without blocking live traffic, including separate metrics and core tests.</p>
+<div class="tags"><i>Java</i><i>Reliability</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/concurrency-limits/pull/257" target="_blank" rel="noopener">View pull request ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Draft PR #1312</span><h3>Uber Fx</h3><p>Developed configurable per-hook shutdown timeouts to give individual lifecycle hooks explicit deadlines, with regression tests for graceful shutdown.</p>
+<div class="tags"><i>Go</i><i>Lifecycle management</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/uber-go/fx/pull/1312" target="_blank" rel="noopener">View pull request ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Draft PR #8392</span><h3>Reflex</h3><p>Added benchmarks for disk- and Redis-backed session renewal, measuring persistence cost and the behavior of renewal throttling.</p>
+<div class="tags"><i>Python</i><i>Redis</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/reflex-dev/reflex/pull/8392" target="_blank" rel="noopener">View pull request ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Submitted PR #68433</span><h3>Zed Editor</h3><p>Implemented preview-aware Outline navigation to prevent unintended editor jumps while the preview is visible, with regression tests and manual macOS testing.</p>
+<div class="tags"><i>Rust</i><i>Editor UX</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/zed-industries/zed/pull/68433" target="_blank" rel="noopener">View pull request ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Local prototype · Issue #19</span><h3>Netflix Maestro</h3><p>Prototyped dbt dependency topology integration for workflow orchestration and validated the approach with local tests. Full integration validation remains pending.</p>
+<div class="tags"><i>dbt</i><i>Orchestration</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/maestro/issues/19" target="_blank" rel="noopener">View upstream issue ↗</a></div>
+</div></article>
+</div></div></section>
 <section id="skills"><div class="wrap">
 <h2>What I work with.</h2>
 <p class="sub">Grouped by how I use them, not alphabetically.</p>
