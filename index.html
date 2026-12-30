@@ -131,10 +131,11 @@ section>.wrap>h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;max-width:18ch
 @media(max-width:640px){.skills{grid-template-columns:1fr}}
 .about{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}.about img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 50%;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}.about .sub{margin-bottom:0}@media(max-width:700px){.about{grid-template-columns:1fr}.about img{max-width:260px}}
 /* contact */
-.contact{margin:84px 0 0;padding:64px 0;background:var(--ink);color:#eaf1ff}
-.contact h2{font-size:clamp(32px,5vw,54px);font-weight:800;max-width:16ch}
-.contact p{color:#b5c4e4;max-width:54ch;margin:16px 0 28px}
-.contact .btn{background:#fff;color:#0a1a3a}.contact .btn.alt{background:transparent;color:#fff;border-color:#3a4d7d}
+.contact{margin:84px 0 0;padding:64px 0;background:radial-gradient(ellipse at 100% 0%,#1b3563 0%,#101e3b 58%,#0a1730 100%);color:#f2f6ff;border-top:1px solid #30466d;border-bottom:1px solid #30466d}
+.contact h2{font-size:clamp(32px,5vw,54px);font-weight:800;max-width:16ch;color:#f2f6ff}
+.contact p{color:#c4d2ea;max-width:54ch;margin:16px 0 28px}
+.contact .btn{background:#91b5ff;color:#07112a}.contact .btn.alt{background:transparent;color:#f2f6ff;border-color:#8199c2}
+.contact .btn.alt:hover{background:#203b66}.contact a:focus-visible{outline-color:#b5ceff}
 footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
 /* one reveal: metrics strip, scroll-driven where supported */
 @supports (animation-timeline:view()){
@@ -147,6 +148,7 @@ footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
 .oss-grid .project-content{padding:22px}
 .oss-grid .project-content h3{font-size:22px}
 .oss-grid .project-actions{padding-top:9px}
+.oss-prototype{margin-top:16px}.oss-prototype .project-content{padding:22px}.oss-prototype .project-actions{padding-top:9px}
 @media(max-width:900px){.oss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.oss-grid{grid-template-columns:1fr}}
 </style>
@@ -204,39 +206,75 @@ footer{padding:24px 0 36px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section id="open-source"><div class="wrap">
-<div class="project-section-heading"><div><h2>Open-source contributions.</h2><p class="sub">Contributing to production-grade open-source projects through targeted engineering fixes, new features, regression tests and technical proposals.</p></div><a class="project-all" href="https://github.com/GhostCompileLabs" target="_blank" rel="noopener">View GitHub profile ↗</a></div>
+<div class="project-section-heading"><div><h2>Open-source contributions.</h2><p class="sub">Engineering fixes, features and regression tests for open-source infrastructure, AI systems and developer tools. Linked pull requests include proposed work; review and merge status are tracked on GitHub.</p></div><a class="project-all" href="https://github.com/GhostCompileLabs" target="_blank" rel="noopener">View GitHub profile ↗</a></div>
 <div class="oss-grid">
 <article class="project-card"><div class="project-content">
-<span class="project-category">Draft PR #1049</span><h3>Netflix DGS Codegen</h3><p>Implemented ServiceLoader-based scalar mapping discovery to simplify custom GraphQL scalar configuration, with new automated tests.</p>
-<div class="tags"><i>Java</i><i>GraphQL</i></div>
-<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/dgs-codegen/pull/1049" target="_blank" rel="noopener">View pull request ↗</a></div>
-</div></article>
-<article class="project-card"><div class="project-content">
-<span class="project-category">Draft PR #257</span><h3>Netflix Concurrency Limits</h3><p>Implemented an opt-in dry-run limiter to measure would-be rejections without blocking live traffic, including separate metrics and core tests.</p>
-<div class="tags"><i>Java</i><i>Reliability</i></div>
-<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/concurrency-limits/pull/257" target="_blank" rel="noopener">View pull request ↗</a></div>
-</div></article>
-<article class="project-card"><div class="project-content">
-<span class="project-category">Draft PR #1312</span><h3>Uber Fx</h3><p>Developed configurable per-hook shutdown timeouts to give individual lifecycle hooks explicit deadlines, with regression tests for graceful shutdown.</p>
-<div class="tags"><i>Go</i><i>Lifecycle management</i></div>
-<div class="project-actions"><a class="project-source" href="https://github.com/uber-go/fx/pull/1312" target="_blank" rel="noopener">View pull request ↗</a></div>
-</div></article>
-<article class="project-card"><div class="project-content">
-<span class="project-category">Draft PR #8392</span><h3>Reflex</h3><p>Added benchmarks for disk- and Redis-backed session renewal, measuring persistence cost and the behavior of renewal throttling.</p>
-<div class="tags"><i>Python</i><i>Redis</i></div>
-<div class="project-actions"><a class="project-source" href="https://github.com/reflex-dev/reflex/pull/8392" target="_blank" rel="noopener">View pull request ↗</a></div>
-</div></article>
-<article class="project-card"><div class="project-content">
-<span class="project-category">Submitted PR #68433</span><h3>Zed Editor</h3><p>Implemented preview-aware Outline navigation to prevent unintended editor jumps while the preview is visible, with regression tests and manual macOS testing.</p>
+<span class="project-category">Editor UX · PR #68621</span><h3>Zed Editor</h3><p>Added an opt-in Outline setting that keeps the active editor stationary during symbol preview while preserving default navigation. Validated with 16 automated tests and a manual macOS walkthrough.</p>
 <div class="tags"><i>Rust</i><i>Editor UX</i></div>
-<div class="project-actions"><a class="project-source" href="https://github.com/zed-industries/zed/pull/68433" target="_blank" rel="noopener">View pull request ↗</a></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/zed-industries/zed/pull/68621" target="_blank" rel="noopener" aria-label="View Zed Editor PR #68621 on GitHub">View contribution ↗</a></div>
 </div></article>
 <article class="project-card"><div class="project-content">
+<span class="project-category">Infrastructure fix · PR #1011</span><h3>Microsoft Edge AI</h3><p>Fixed an AzureML Registry Terraform planning failure caused by an unsupported API property, preserving legacy inputs. All 22 plan tests passed across three provider/version combinations; six mutations were detected.</p>
+<div class="tags"><i>Terraform</i><i>Azure</i><i>AzAPI</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/microsoft/edge-ai/pull/1011" target="_blank" rel="noopener" aria-label="View Microsoft Edge AI PR #1011 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Security tooling · PR #15557</span><h3>NVIDIA NemoClaw</h3><p>Added plan reporting for expanded declared filesystem write permissions, so operators can spot broader access before deployment. Validated with SDK unit tests; OpenTofu integration validation remains pending.</p>
+<div class="tags"><i>Rust</i><i>Policy</i><i>Security</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/NVIDIA/NemoClaw/pull/15557" target="_blank" rel="noopener" aria-label="View NVIDIA NemoClaw PR #15557 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Regression tests · PR #21496</span><h3>NVIDIA Dynamo</h3><p>Added token-ID parity tests for proposed global frontend preprocessing across five chat scenarios, including Unicode, multi-turn input, special tokens and long shared prefixes.</p>
+<div class="tags"><i>Rust</i><i>LLM inference</i><i>Testing</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/ai-dynamo/dynamo/pull/21496" target="_blank" rel="noopener" aria-label="View NVIDIA Dynamo PR #21496 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Policy tests · PR #15528</span><h3>NVIDIA NemoClaw</h3><p>Added regression coverage to ensure the NOCA example preserves its observation-only REST policy and credential reference through configuration export and reparse. All 11 targeted API integration tests passed.</p>
+<div class="tags"><i>Rust</i><i>Agent security</i><i>Testing</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/NVIDIA/NemoClaw/pull/15528" target="_blank" rel="noopener" aria-label="View NVIDIA NemoClaw PR #15528 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Reliability fix · PR #1857</span><h3>MongoDB Server</h3><p>Reproduced a sharding migration write conflict and proposed retry handling during recipient collection and index preparation. Validated migration completion, document integrity, index availability and subsequent writes locally.</p>
+<div class="tags"><i>C++</i><i>MongoDB</i><i>Distributed systems</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/mongodb/mongo/pull/1857" target="_blank" rel="noopener" aria-label="View MongoDB Server PR #1857 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Feature · PR #4221</span><h3>GitHub MCP Server</h3><p>Added optional issue-linked branch creation through the existing MCP tool, preserving backward compatibility and handling permission failures. Validated linkage in a disposable GitHub repository.</p>
+<div class="tags"><i>Go</i><i>GraphQL</i><i>MCP</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/github/github-mcp-server/pull/4221" target="_blank" rel="noopener" aria-label="View GitHub MCP Server PR #4221 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Feature · PR #4209</span><h3>GitHub MCP Server</h3><p>Added cursor-based pagination for comments inside pull request review threads, with ownership and boundary validation, backward-compatible schemas and regression tests.</p>
+<div class="tags"><i>Go</i><i>GraphQL</i><i>MCP</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/github/github-mcp-server/pull/4209" target="_blank" rel="noopener" aria-label="View GitHub MCP Server PR #4209 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Reliability feature · PR #1312</span><h3>Uber Fx</h3><p>Developed configurable per-hook shutdown deadlines while preserving the global shutdown budget, reverse-order execution and existing defaults. Added race-tested regression coverage.</p>
+<div class="tags"><i>Go</i><i>Lifecycle management</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/uber-go/fx/pull/1312" target="_blank" rel="noopener" aria-label="View Uber Fx PR #1312 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Performance tests · PR #8392</span><h3>Reflex</h3><p>Added disk and Redis session-renewal benchmarks to measure persistence overhead, throttling behavior and Redis expiration commands. The contribution adds benchmarks, not a runtime fix.</p>
+<div class="tags"><i>Python</i><i>Redis</i><i>Performance</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/reflex-dev/reflex/pull/8392" target="_blank" rel="noopener" aria-label="View Reflex PR #8392 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Feature prototype · PR #257</span><h3>Netflix Concurrency Limits</h3><p>Prototyped an opt-in dry-run limiter that measures would-be rejections without blocking live traffic, with separate metrics, real completion samples and core tests.</p>
+<div class="tags"><i>Java</i><i>Reliability</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/concurrency-limits/pull/257" target="_blank" rel="noopener" aria-label="View Netflix Concurrency Limits PR #257 on GitHub">View contribution ↗</a></div>
+</div></article>
+<article class="project-card"><div class="project-content">
+<span class="project-category">Feature prototype · PR #1049</span><h3>Netflix DGS Codegen</h3><p>Prototyped ServiceLoader-based custom GraphQL scalar discovery, preserving explicit mapping precedence and fallback behavior. Added 12 tests covering provider discovery and compatibility.</p>
+<div class="tags"><i>Java</i><i>Kotlin</i><i>GraphQL</i></div>
+<div class="project-actions"><a class="project-source" href="https://github.com/Netflix/dgs-codegen/pull/1049" target="_blank" rel="noopener" aria-label="View Netflix DGS Codegen PR #1049 on GitHub">View contribution ↗</a></div>
+</div></article>
+</div>
+<article class="project-card oss-prototype"><div class="project-content">
 <span class="project-category">Local prototype · Issue #19</span><h3>Netflix Maestro</h3><p>Prototyped dbt dependency topology integration for workflow orchestration and validated the approach with local tests. Full integration validation remains pending.</p>
 <div class="tags"><i>dbt</i><i>Orchestration</i></div>
 <div class="project-actions"><a class="project-source" href="https://github.com/Netflix/maestro/issues/19" target="_blank" rel="noopener">View upstream issue ↗</a></div>
 </div></article>
-</div></div></section>
+</div></section>
 <section id="skills"><div class="wrap">
 <h2>What I work with.</h2>
 <p class="sub">Grouped by how I use them, not alphabetically.</p>
